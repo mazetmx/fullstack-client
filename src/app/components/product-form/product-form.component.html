@@ -1,0 +1,199 @@
+<div class="container-fluid">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" routerLink="/products">E-Commerce</a>
+            <div class="navbar-nav ms-auto">
+            <span class="navbar-text me-3">
+                Welcome, {{ username }}
+            </span>
+            <button class="btn btn-outline-light btn-sm" (click)="logout()">
+                Logout
+            </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="row mb-4">
+            <div class="col">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a routerLink="/products" class="text-decoration-none">Products</a>
+                    </li>
+                    <li class="breadcrumb-item active">{{ isEditMode ? 'Edit Product' : 'Create Product' }}</li>
+                    </ol>
+                </nav>
+                <h1 class="h2">{{ isEditMode ? 'Edit Product' : 'Add New Product' }}</h1>
+                <p class="text-muted">
+                    {{ isEditMode ? 'Update the product information below.' : 'Fill in the details to add a new product.' }}
+                </p>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-body">
+                        <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+
+                            <div class="mb-3">
+                                <label for="category" class="form-label">Category <span class="text-danger">*</span></label>
+                                <input
+                                    type="text"
+                                    id="category"
+                                    formControlName="category"
+                                    class="form-control"
+                                    [class.is-invalid]="productForm.get('category')?.invalid && productForm.get('category')?.touched"
+                                    placeholder="e.g., Electronics, Books, Clothing"
+                                >
+                                <div class="invalid-feedback" *ngIf="productForm.get('category')?.errors?.['required'] && productForm.get('category')?.touched">
+                                    Category is required
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Product Name <span class="text-danger">*</span></label>
+                                <input
+                                    type="text"
+                                    id="name"
+                                    formControlName="name"
+                                    class="form-control"
+                                    [class.is-invalid]="productForm.get('name')?.invalid && productForm.get('name')?.touched"
+                                    placeholder="Enter product name"
+                                >
+                                <div class="invalid-feedback" *ngIf="productForm.get('name')?.errors?.['required'] && productForm.get('name')?.touched">
+                                    Product name is required
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                    <label for="price" class="form-label">Price ($) <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">$</span>
+                                        <input
+                                        type="number"
+                                        id="price"
+                                        formControlName="price"
+                                        class="form-control"
+                                        [class.is-invalid]="productForm.get('price')?.invalid && productForm.get('price')?.touched"
+                                        placeholder="0.00"
+                                        step="0.01"
+                                        min="0.01"
+                                        >
+                                    </div>
+                                    <div class="invalid-feedback" *ngIf="productForm.get('price')?.errors?.['required'] && productForm.get('price')?.touched">
+                                        Price is required
+                                    </div>
+                                    <div class="invalid-feedback" *ngIf="productForm.get('price')?.errors?.['min'] && productForm.get('price')?.touched">
+                                        Price must be greater than 0
+                                    </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                    <label for="minimumQuantity" class="form-label">Minimum Quantity <span class="text-danger">*</span></label>
+                                    <input
+                                        type="number"
+                                        id="minimumQuantity"
+                                        formControlName="minimumQuantity"
+                                        class="form-control"
+                                        [class.is-invalid]="productForm.get('minimumQuantity')?.invalid && productForm.get('minimumQuantity')?.touched"
+                                        placeholder="1"
+                                        min="1"
+                                    >
+                                    <div class="invalid-feedback" *ngIf="productForm.get('minimumQuantity')?.errors?.['required'] && productForm.get('minimumQuantity')?.touched">
+                                        Minimum quantity is required
+                                    </div>
+                                    <div class="invalid-feedback" *ngIf="productForm.get('minimumQuantity')?.errors?.['min'] && productForm.get('minimumQuantity')?.touched">
+                                        Minimum quantity must be at least 1
+                                    </div>
+                                    </div>
+                                </div>
+                                </div>
+
+                                <div class="mb-4">
+                                <label for="discountRange" class="form-label">Discount Rate (%)</label>
+                                <div class="input-group">
+                                    <input
+                                    type="number"
+                                    id="discountRange"
+                                    formControlName="discountRange"
+                                    class="form-control"
+                                    [class.is-invalid]="productForm.get('discountRange')?.invalid && productForm.get('discountRange')?.touched"
+                                    placeholder="0"
+                                    min="0"
+                                    max="100"
+                                    step="0.1"
+                                    >
+                                    <span class="input-group-text">%</span>
+                                </div>
+                                <div class="form-text">
+                                    Enter a discount percentage between 0 and 100. Leave as 0 for no discount.
+                                </div>
+                                <div class="invalid-feedback" *ngIf="productForm.get('discountRange')?.errors?.['min'] && productForm.get('discountRange')?.touched">
+                                    Discount rate cannot be negative
+                                </div>
+                                <div class="invalid-feedback" *ngIf="productForm.get('discountRange')?.errors?.['max'] && productForm.get('discountRange')?.touched">
+                                    Discount rate cannot exceed 100%
+                                </div>
+                                </div>
+
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-secondary me-md-2"
+                                    routerLink="/products"
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary"
+                                    [disabled]="productForm.invalid || isLoading"
+                                >
+                                    <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+                                    {{ isLoading ? 'Saving...' : (isEditMode ? 'Update Product' : 'Create Product') }}
+                                </button>
+                                </div>
+
+                                <div *ngIf="errorMessage" class="alert alert-danger mt-3 mb-0">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                {{ errorMessage }}
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card mt-4" *ngIf="productForm.valid">
+                        <div class="card-header">
+                        <h6 class="mb-0">Preview</h6>
+                        </div>
+                        <div class="card-body">
+                        <div class="row">
+                            <div class="col-8">
+                            <h6>{{ productForm.get('name')?.value || 'Product Name' }}</h6>
+                            <span class="badge bg-secondary">{{ productForm.get('category')?.value || 'Category' }}</span>
+                            </div>
+                            <div class="col-4 text-end">
+                            <div class="h5 text-primary">
+                                ${{ calculatePreviewPrice() }}
+                            </div>
+                            <div *ngIf="productForm.get('discountRange')?.value > 0" class="text-success small">
+                                {{ productForm.get('discountRange')?.value }}% OFF
+                            </div>
+                            </div>
+                        </div>
+                        <div class="mt-2 small text-muted">
+                            Min. Quantity: {{ productForm.get('minimumQuantity')?.value || 1 }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

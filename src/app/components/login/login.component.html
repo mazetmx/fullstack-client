@@ -1,0 +1,62 @@
+<div class="container-fluid vh-100 bg-light">
+    <div class="row justify-content-center align-items-center h-100">
+        <div class="col-md-4 col-sm-8 col-12">
+            <div class="card shadow">
+            <div class="card-body p-4">
+                <h2 class="card-title text-center mb-4">Login</h2>
+
+                <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <input
+                        type="text"
+                        id="username"
+                        formControlName="username"
+                        class="form-control"
+                        [class.is-invalid]="loginForm.get('username')?.invalid && loginForm.get('username')?.touched"
+                        placeholder="Enter your username"
+                        >
+                        <div class="invalid-feedback" *ngIf="loginForm.get('username')?.errors?.['required'] && loginForm.get('username')?.touched">
+                        Username is required
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input
+                        type="password"
+                        id="password"
+                        formControlName="password"
+                        class="form-control"
+                        [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+                        placeholder="Enter your password"
+                        >
+                        <div class="invalid-feedback" *ngIf="loginForm.get('password')?.errors?.['required'] && loginForm.get('password')?.touched">
+                        Password is required
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100 mb-3"
+                        [disabled]="loginForm.invalid || isLoading"
+                    >
+                        <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+                        {{ isLoading ? 'Logging in...' : 'Login' }}
+                    </button>
+
+                    <div class="text-center">
+                        <span class="text-muted">Don't have an account?</span>
+                        <a routerLink="/register" class="ms-1">Register here</a>
+                    </div>
+
+                    <div *ngIf="errorMessage" class="alert alert-danger mt-3 mb-0">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        {{ errorMessage }}
+                    </div>
+                </form>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>
