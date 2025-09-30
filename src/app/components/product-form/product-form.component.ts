@@ -66,7 +66,8 @@ export class ProductFormComponent implements OnInit {
         name: this.productForm.get('name')?.value,
         price: parseFloat(this.productForm.get('price')?.value),
         minimumQuantity: parseInt(this.productForm.get('minimumQuantity')?.value),
-        discountRange: parseFloat(this.productForm.get('discountRange')?.value) || 0
+        discountRange: parseFloat(this.productForm.get('discountRange')?.value) || 0,
+        imageUrl: ''
       };
 
       this.formSubmit.emit(productData);

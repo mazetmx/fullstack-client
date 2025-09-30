@@ -5,6 +5,7 @@ export interface Product {
     price: number;
     minimumQuantity: number;
     discountRange: number;
+    imageUrl: string;
 }
 
 export interface ProductCreate {
@@ -13,4 +14,5 @@ export interface ProductCreate {
     price: number;
     minimumQuantity: number;
     discountRange: number;
+    imageUrl: string;
 }
