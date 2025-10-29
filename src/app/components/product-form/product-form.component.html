@@ -68,6 +68,21 @@
                                 </div>
                             </div>
 
+                            <div class="mb-3">
+                                <label for="imageUrl" class="form-label">Image URL<span class="text-danger">*</span></label>
+                                <input
+                                    type="text"
+                                    id="imageUrl"
+                                    formControlName="imageUrl"
+                                    class="form-control"
+                                    [class.is-invalid]="productForm.get('imageUrl')?.invalid && productForm.get('imageUrl')?.touched"
+                                    placeholder="Enter Image URL"
+                                >
+                                <div class="invalid-feedback" *ngIf="productForm.get('imageUrl')?.errors?.['required'] && productForm.get('imageUrl')?.touched">
+                                    Image url is required
+                                </div>
+                            </div>
+
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="mb-3">

@@ -13,7 +13,21 @@ import { AuthService } from '../../services/auth.service';
   styleUrl: './product-form.component.css'
 })
 export class ProductFormComponent implements OnInit {
-  @Input() product: Product | null = null;
+  private _product: Product | null = null;
+
+
+  @Input() set product(value: Product | null) {
+    this._product = value;
+    console.log('Product input changed:', value);
+
+    // If we're in edit mode and get product data, populate the form
+    if (this.isEditMode && value) {
+      this.populateForm();
+    }
+  }
+  get product(): Product | null {
+    return this._product;
+  }
   @Input() isEditMode = false;
   @Output() formSubmit = new EventEmitter<ProductCreate>();
 
@@ -32,7 +46,8 @@ export class ProductFormComponent implements OnInit {
       name: ['', [Validators.required]],
       price: ['', [Validators.required, Validators.min(0.01)]],
       minimumQuantity: [1, [Validators.required, Validators.min(1)]],
-      discountRange: [0, [Validators.min(0), Validators.max(100)]]
+      discountRange: [0, [Validators.min(0), Validators.max(100)]],
+      imageUrl: ['', [Validators.required]]
     });
   }
 
@@ -51,7 +66,8 @@ export class ProductFormComponent implements OnInit {
         name: this.product.name,
         price: this.product.price,
         minimumQuantity: this.product.minimumQuantity,
-        discountRange: this.product.discountRange
+        discountRange: this.product.discountRange,
+        imageUrl: this.product.imageUrl
       });
     }
   }
@@ -67,7 +83,7 @@ export class ProductFormComponent implements OnInit {
         price: parseFloat(this.productForm.get('price')?.value),
         minimumQuantity: parseInt(this.productForm.get('minimumQuantity')?.value),
         discountRange: parseFloat(this.productForm.get('discountRange')?.value) || 0,
-        imageUrl: ''
+        imageUrl: this.productForm.get('imageUrl')?.value
       };
 
       this.formSubmit.emit(productData);
